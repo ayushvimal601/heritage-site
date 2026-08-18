@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Dashboard — Heritage India</title>
+<link rel="shortcut icon" href="./image/fevicon3-removebg.png" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="">
+ 
+  <div class="admin-wrap">
+    <div class="admin-topbar">
+      <h1>Admin Dashboard</h1>
+      <a href="index.html" class="btn btn-outline btn-sm" style="border-color:#fff;color:#fff;">← Back to Site</a>
+    </div>
+ 
+    <div class="stat-grid" id="stat-grid"></div>
+ 
+    <div class="admin-panel">
+      <h2>Day-wise Booking Analysis</h2>
+      <div class="chart-filter" id="chart-filter">
+        <button class="chip active" data-filter="all">All Monuments</button>
+        <button class="chip" data-filter="popular">Popular</button>
+        <button class="chip" data-filter="hidden">Hidden Gems</button>
+      </div>
+      <div class="bar-chart" id="bar-chart"></div>
+    </div>
+ 
+    <div class="admin-panel">
+      <h2>Today's Bookings</h2>
+      <table class="admin-table">
+        <thead>
+          <tr><th>Monument</th><th>Type</th><th>Time Slot</th><th>Visitors</th><th>Status</th></tr>
+        </thead>
+        <tbody id="booking-table-body"></tbody>
+      </table>
+    </div>
+ 
+    <div class="admin-panel">
+      <h2>Capacity Filled Today — By Monument</h2>
+      <div class="capacity-list" id="capacity-list"></div>
+    </div>
+ 
+    <div class="admin-panel">
+      <h2>Live Firebase Analytics</h2>
+      <p style="color:var(--text-muted); font-size:13.5px; margin-bottom:18px;">Real bookings and guide requests coming in from Firestore, across every device — updates instantly, no refresh needed.</p>
+      <div class="stat-grid" id="fb-stat-grid" style="padding:0; margin-bottom:22px;"></div>
+      <table class="admin-table">
+        <thead>
+          <tr><th>Monument</th><th>Type</th><th>Date · Slot</th><th>Visitors</th><th>Status</th></tr>
+        </thead>
+        <tbody id="fb-bookings-body"></tbody>
+      </table>
+    </div>
+  </div>
+ 
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+  <script type="module" src="js/firebase-init.js"></script>
+  <script src="js/firebase-admin.js"></script>
+</body>
+</html>
+ 
