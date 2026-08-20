@@ -4,31 +4,16 @@ function generateBookingCode(bookingId) {
   return "HTG-" + short;
 }
 
-function renderBookingCodeAndQR(booking) {
-  const code = generateBookingCode(booking.id);
+function openTicketModal(booking, code) {
+  document.getElementById("m-code").textContent = code;
+  document.getElementById("m-monument").textContent = booking.monumentName;
+  document.getElementById("m-location").textContent = monument.location;
+  document.getElementById("m-date").textContent = booking.date;
+  document.getElementById("m-slot").textContent = booking.slot;
+  document.getElementById("m-visitors").textContent = booking.visitors;
 
-  
-  let codeRow = document.getElementById("t-code-row");
-  if (!codeRow) {
-    codeRow = document.createElement("div");
-    codeRow.className = "ticket-row";
-    codeRow.id = "t-code-row";
-    codeRow.innerHTML = `<span>Booking Code</span><strong id="t-code"></strong>`;
-    document.getElementById("ticket").appendChild(codeRow);
-  }
-  document.getElementById("t-code").textContent = code;
-
-  
-  let qrBox = document.getElementById("qr-box");
-  if (!qrBox) {
-    qrBox = document.createElement("div");
-    qrBox.id = "qr-box";
-    qrBox.style.display = "flex";
-    qrBox.style.justifyContent = "center";
-    qrBox.style.marginTop = "18px";
-    document.getElementById("ticket").appendChild(qrBox);
-  }
-  qrBox.innerHTML = ""; 
+  const qrBox = document.getElementById("qr-modal-box");
+  qrBox.innerHTML = "";
 
   const qrPayload = JSON.stringify({
     code,
@@ -38,27 +23,44 @@ function renderBookingCodeAndQR(booking) {
     visitors: booking.visitors,
   });
 
-  
   new QRCode(qrBox, {
     text: qrPayload,
-    width: 150,
-    height: 150,
+    width: 180,
+    height: 180,
     colorDark: "#8A3A26",
     colorLight: "#FFFBF5",
     correctLevel: QRCode.CorrectLevel.M,
   });
+
+  const downloadBtn = document.getElementById("qr-download-btn");
+  downloadBtn.onclick = () => {
+    setTimeout(() => {
+      const canvas = qrBox.querySelector("canvas");
+      const img = qrBox.querySelector("img");
+      const link = document.createElement("a");
+      link.download = code + "-ticket.png";
+      link.href = canvas ? canvas.toDataURL("image/png") : img.src;
+      link.click();
+    }, 100);
+  };
+
+  const modal = document.getElementById("qr-modal");
+  modal.classList.add("active");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const confirmBtn = document.getElementById("confirm-btn");
-  if (!confirmBtn) return; // not on the booking page
+  // exact booking data seedha event se milega, guessing nahi
+  document.addEventListener("booking:confirmed", (e) => {
+    const booking = e.detail;
+    const code = generateBookingCode(booking.id);
+    openTicketModal(booking, code);
+  });
 
-  confirmBtn.addEventListener("click", () => {
-    
-    setTimeout(() => {
-      const bookings = getBookings(); // reuses the function already defined in booking.js
-      const last = bookings[bookings.length - 1];
-      if (last) renderBookingCodeAndQR(last);
-    }, 0);
+  const modal = document.getElementById("qr-modal");
+  document.getElementById("qr-modal-close").addEventListener("click", () => {
+    modal.classList.remove("active");
+  });
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.classList.remove("active");
   });
 });

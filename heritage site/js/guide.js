@@ -4,11 +4,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const popularBtn = document.getElementById("toggle-popular");
   const hiddenBtn = document.getElementById("toggle-hidden");
   const select = document.getElementById("guide-monument");
+  
 
   function populate(isPopular) {
     select.innerHTML = MONUMENTS.filter((m) => m.popular === isPopular)
       .map((m) => `<option value="${m.id}">${m.name} — ${m.location}</option>`)
       .join("");
+      dateInput.min = today;
   }
 
   popularBtn.addEventListener("click", () => {

@@ -9,7 +9,7 @@ const MONUMENTS = [
       "An ivory-white marble mausoleum built by Shah Jahan in memory of Mumtaz Mahal — India's most iconic symbol of eternal love.",
     image:
       "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=80",
-    capacity: 500,
+    capacity: 200,
   },
   {
     id: "red-fort",
@@ -19,7 +19,7 @@ const MONUMENTS = [
     description:
       "A 17th-century Mughal fortress of red sandstone that once housed the seat of imperial power for over 200 years.",
     image: "./image/red-fort.jpg",
-    capacity: 400,
+    capacity: 200,
   },
   {
     id: "hawa-mahal",
@@ -29,7 +29,7 @@ const MONUMENTS = [
     description:
       "The 'Palace of Winds' — a honeycomb facade of 953 sandstone jharokhas built for royal women to view street life unseen.",
     image: "./image/hawa-mahal1.jpg",
-    capacity: 350,
+    capacity: 200,
   },
   {
     id: "qutub-minar",
@@ -39,7 +39,7 @@ const MONUMENTS = [
     description:
       "A 73-metre victory tower of fluted red sandstone and marble, the tallest brick minaret in the world.",
     image: "./image/qutub-minar.jpg",
-    capacity: 300,
+    capacity: 200,
   },
   {
     id: "mysore-palace",
@@ -59,7 +59,7 @@ const MONUMENTS = [
     description:
       "Sri Harmandir Sahib — a shimmering gold-leafed shrine at the centre of a sacred pool, open to all faiths, day and night.",
     image: "./image/golden-temple.jpg",
-    capacity: 600,
+    capacity: 200,
   },
 
   
@@ -81,7 +81,7 @@ const MONUMENTS = [
     description:
       "A dizzying 13-storey stepwell of over 3,500 symmetrical steps descending into the earth — one of India's best-kept secrets.",
     image: "./image/chand-baori.jpg",
-    capacity: 150,
+    capacity: 200,
   },
   {
     id: "rani-ki-vav",
@@ -92,7 +92,7 @@ const MONUMENTS = [
       "An 11th-century stepwell built as an inverted temple, its walls carved with over 500 intricate sculptures.",
     image:
       "./image/rani-ki-vav.jpg",
-    capacity: 180,
+    capacity: 200,
   },
   {
     id: "champaner",
@@ -103,7 +103,7 @@ const MONUMENTS = [
       "A rare unaltered Islamic pre-Mughal city — mosques, tombs and a hilltop fort untouched by later renovation.",
     image:
       "./image/champaner.jpg",
-    capacity: 160,
+    capacity: 200,
   },
   {
     id: "mandu",
@@ -113,7 +113,7 @@ const MONUMENTS = [
     description:
       "A monsoon citadel of palaces and pavilions perched on a plateau, still echoing with tales of Baz Bahadur and Rani Roopmati.",
     image: "./image/mandu.jpg",
-    capacity: 170,
+    capacity: 200,
   },
   {
     id: "chettinad",
@@ -123,7 +123,7 @@ const MONUMENTS = [
     description:
       "Grand merchant mansions inlaid with Athangudi tiles, Burma teak and Italian marble, scattered across quiet villages.",
     image: "./image/chettinad.jpg",
-    capacity: 140,
+    capacity: 200,
   },
 ];
 

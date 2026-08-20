@@ -32,7 +32,7 @@
 
         <div class="form-group" style="margin-top:20px;">
           <label>Number of visitors</label>
-          <input type="number" id="visitor-count" min="1" max="10" value="2" />
+        <input type="number" id="visitor-count" min="1" max="10" value="1" />
         </div>
 
         <button class="btn btn-primary btn-block" id="confirm-btn" style="margin-top:6px;">Confirm Booking</button>
@@ -52,6 +52,28 @@
   </section>
 
   <div id="footer-slot"></div>
+  <!-- QR Ticket Modal -->
+<div class="modal-overlay" id="qr-modal">
+  <div class="modal-card">
+    <button class="modal-close" id="qr-modal-close">&times;</button>
+    <h2 class="modal-title">🎫 Booking Confirmed!</h2>
+    <p class="modal-sub">Your e-ticket is ready — download it below.</p>
+
+    <div class="modal-details">
+      <div class="modal-row"><span>Booking Code</span><strong id="m-code">—</strong></div>
+      <div class="modal-row"><span>Monument</span><strong id="m-monument">—</strong></div>
+      <div class="modal-row"><span>Location</span><strong id="m-location">—</strong></div>
+      <div class="modal-row"><span>Date</span><strong id="m-date">—</strong></div>
+      <div class="modal-row"><span>Time slot</span><strong id="m-slot">—</strong></div>
+      <div class="modal-row"><span>Visitors</span><strong id="m-visitors">—</strong></div>
+      <div class="modal-row"><span>Status</span><span class="badge badge-confirmed">Confirmed</span></div>
+    </div>
+
+    <div id="qr-modal-box" class="qr-modal-box"></div>
+
+    <button class="btn btn-primary btn-block" id="qr-download-btn">⬇ Download QR Ticket</button>
+  </div>
+</div>
 
   <script src="js/data.js"></script>
   <script src="js/booking.js"></script>

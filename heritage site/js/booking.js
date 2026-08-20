@@ -23,6 +23,7 @@ function getMonumentFromURL() {
 
 let selectedSlot = null;
 const monument = getMonumentFromURL();
+const today = new Date().toISOString().split("T")[0];  
 
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("booking-title").textContent =
@@ -32,10 +33,11 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("t-monument").textContent = monument.name;
   document.getElementById("t-location").textContent = monument.location;
 
-  // default date = today
-  const dateInput = document.getElementById("visit-date");
-  dateInput.value = new Date().toISOString().split("T")[0];
-  dateInput.addEventListener("change", updateTicket);
+const dateInput = document.getElementById("visit-date");
+
+dateInput.value = today;
+dateInput.min = today; 
+dateInput.addEventListener("change", updateTicket);
 
   renderSlots();
   document
@@ -77,13 +79,18 @@ function renderSlots() {
     wrap.appendChild(btn);
   });
 }
-
 function updateTicket() {
+  const visitorInput = document.getElementById("visitor-count");
+  let val = parseInt(visitorInput.value, 10);
+
+  if (isNaN(val) || val < 1) val = 1;
+  if (val > 10) val = 10;
+  visitorInput.value = val; 
+
   document.getElementById("t-date").textContent =
     document.getElementById("visit-date").value || "—";
   document.getElementById("t-slot").textContent = selectedSlot || "—";
-  document.getElementById("t-visitors").textContent =
-    document.getElementById("visitor-count").value || "—";
+  document.getElementById("t-visitors").textContent = val;
 }
 
 function confirmBooking() {
@@ -93,6 +100,10 @@ function confirmBooking() {
 
   if (!date || !selectedSlot) {
     alert("Please choose a date and a time slot first.");
+    return;
+  }
+  if (date < today) {
+    alert("Please select a valid upcoming date.");
     return;
   }
 
@@ -111,6 +122,8 @@ function confirmBooking() {
   const bookings = getBookings();
   bookings.push(newBooking);
   saveBookings(bookings);
+
+   document.dispatchEvent(new CustomEvent("booking:confirmed", { detail: newBooking }));
 
   if (window.firebaseAddBooking) {
     window.firebaseAddBooking(newBooking);

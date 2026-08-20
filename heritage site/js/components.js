@@ -7,7 +7,7 @@ function renderNavbar(activePage) {
     { href: "map.html", label: "Map", key: "map" },
     { href: "hidden-gems.html", label: "Hidden Gems", key: "hidden-gems" },
     { href: "reviews.html", label: "Reviews", key: "reviews" },
-    { href: "guide.html", label: "Book a Guide", key: "guide" },
+    
   ];
 
   const linksHtml = links
